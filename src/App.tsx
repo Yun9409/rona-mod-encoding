@@ -20,6 +20,7 @@ import type {
   RonaLocaleConfig,
   RonaLocaleProfile,
 } from './rona-sdk';
+import moduleManifest from '../manifest.json';
 
 const CHARSET_OPTIONS: Array<{ value: RonaLocaleCharset; label: string; decoder: string }> = [
   { value: 'MS932', label: 'Shift-JIS · 일본어', decoder: 'shift_jis' },
@@ -343,7 +344,7 @@ export const App: React.FC = () => {
                 <Languages className="w-5 h-5 text-orange-500 shrink-0" />
                 <h1 className="text-lg sm:text-xl font-bold tracking-tight">언어 복구</h1>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-500/15 text-orange-600 dark:text-orange-300">
-                  OTA v1.0.1
+                  v{moduleManifest.version}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90">
@@ -776,7 +777,7 @@ export const App: React.FC = () => {
             >
               {CHARSET_OPTIONS.filter((o) => o.value !== 'UTF-8').map((opt) => (
                 <option key={opt.value} value={opt.value}>
-                  {opt.value}
+                  {opt.label}
                 </option>
               ))}
             </select>
@@ -812,7 +813,7 @@ export const App: React.FC = () => {
           <div className="rounded-xl bg-slate-100/80 dark:bg-white/[0.03] px-3.5 py-2.5 flex items-start gap-2 text-[11.5px] text-slate-600 dark:text-slate-300/90 leading-relaxed">
             <ShieldCheck className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
             <span>
-              독립 OTA 모듈(<code className="font-mono">Yun9409/rona-mod-encoding</code>)로 실행 중입니다. 문제가 발생할 경우 상단 <strong>[내장 기본 화면]</strong> 또는 <strong>앱 관리 → OTA 모듈</strong>에서 원클릭 롤백이 가능합니다.
+              언어 복구 모듈이 설치되어 실행 중입니다. 업데이트나 제거는 <strong>앱 관리</strong>에서 바로 진행할 수 있습니다.
             </span>
           </div>
         </section>
