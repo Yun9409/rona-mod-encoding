@@ -22,11 +22,11 @@ import type {
 } from './rona-sdk';
 
 const CHARSET_OPTIONS: Array<{ value: RonaLocaleCharset; label: string; decoder: string }> = [
-  { value: 'MS932', label: 'Shift-JIS / CP932 (일본어 Windows)', decoder: 'shift_jis' },
-  { value: 'EUC-KR', label: 'CP949 / EUC-KR (한국어 Windows)', decoder: 'euc-kr' },
-  { value: 'GBK', label: 'GBK / CP936 (중국어 간체)', decoder: 'gbk' },
-  { value: 'Big5', label: 'Big5 / CP950 (중국어 번체)', decoder: 'big5' },
-  { value: 'UTF-8', label: 'UTF-8 (변환 없음)', decoder: 'utf-8' },
+  { value: 'MS932', label: 'Shift-JIS · 일본어', decoder: 'shift_jis' },
+  { value: 'EUC-KR', label: 'CP949 · 한국어', decoder: 'euc-kr' },
+  { value: 'GBK', label: 'GBK · 중국어 간체', decoder: 'gbk' },
+  { value: 'Big5', label: 'Big5 · 중국어 번체', decoder: 'big5' },
+  { value: 'UTF-8', label: 'UTF-8', decoder: 'utf-8' },
 ];
 
 const FALLBACK_CONFIG: RonaLocaleConfig = {
@@ -343,7 +343,7 @@ export const App: React.FC = () => {
                 <Languages className="w-5 h-5 text-orange-500 shrink-0" />
                 <h1 className="text-lg sm:text-xl font-bold tracking-tight">언어 복구</h1>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-500/15 text-orange-600 dark:text-orange-300">
-                  OTA 모듈 v1.0.0
+                  OTA v1.0.1
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90">
@@ -384,7 +384,7 @@ export const App: React.FC = () => {
                   : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-800 dark:text-emerald-200'
               }`}
             >
-              <span>{notice.text}</span>
+              <span className="min-w-0 flex-1 break-words">{notice.text}</span>
               <button
                 type="button"
                 onClick={() => setNotice(null)}
@@ -399,7 +399,7 @@ export const App: React.FC = () => {
         {/* Section 1: Locale Profiles */}
         <section className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131620] p-5 space-y-4 shadow-sm">
           <div className="flex items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-base font-bold">로케일 프로필</h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 게임 플레이어 실행 시 자동 적용되는 기본 인코딩·시간대 프로필입니다.
@@ -432,7 +432,7 @@ export const App: React.FC = () => {
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
-                    로케일 코드 (BCP 47)
+                    로케일 코드
                   </label>
                   <input
                     type="text"
@@ -444,7 +444,7 @@ export const App: React.FC = () => {
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
-                    시간대 (IANA TimeZone)
+                    시간대
                   </label>
                   <input
                     type="text"
@@ -472,18 +472,19 @@ export const App: React.FC = () => {
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
-                    UTC 오프셋 (분, 한국/일본 = -540)
+                    UTC 오프셋
                   </label>
                   <input
                     type="number"
                     value={newTzOffset}
                     onChange={(e) => setNewTzOffset(Number(e.target.value))}
+                    placeholder="분 단위 (한국/일본 -540)"
                     className="w-full h-10 rounded-xl border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0F1219] px-3 text-sm"
                   />
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
-                    CJK 폰트 폴백
+                    CJK 글꼴
                   </label>
                   <select
                     value={newFont}
@@ -492,10 +493,10 @@ export const App: React.FC = () => {
                     }
                     className="w-full h-10 rounded-xl border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0F1219] px-3 text-sm"
                   >
-                    <option value="jp">일본어 (Noto Sans CJK JP)</option>
-                    <option value="kr">한국어 (Noto Sans CJK KR)</option>
-                    <option value="sc">중국어 간체 (Noto Sans CJK SC)</option>
-                    <option value="tc">중국어 번체 (Noto Sans CJK TC)</option>
+                    <option value="jp">일본어</option>
+                    <option value="kr">한국어</option>
+                    <option value="sc">중국어 간체</option>
+                    <option value="tc">중국어 번체</option>
                     <option value="en">영문 기본</option>
                   </select>
                 </div>
@@ -552,7 +553,7 @@ export const App: React.FC = () => {
                         onClick={() =>
                           updateConfig((prev) => ({ ...prev, defaultProfileId: prof.id }))
                         }
-                        className={`min-h-[38px] px-3.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${
+                        className={`h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${
                           isDefault
                             ? 'bg-orange-500 text-white'
                             : 'border border-slate-200 dark:border-white/12 bg-white dark:bg-white/[0.04]'
@@ -582,7 +583,7 @@ export const App: React.FC = () => {
                         onChange={() => handleToggleProfileFlag(prof.id, 'spoofNavigator')}
                         className="accent-orange-500"
                       />
-                      <span>언어 환경 위장 (navigator / Intl)</span>
+                      <span>언어 환경 위장</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
@@ -591,7 +592,7 @@ export const App: React.FC = () => {
                         onChange={() => handleToggleProfileFlag(prof.id, 'spoofTimezone')}
                         className="accent-orange-500"
                       />
-                      <span>시간대(TZ) 위장</span>
+                      <span>시간대 위장</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
@@ -600,7 +601,7 @@ export const App: React.FC = () => {
                         onChange={() => handleToggleProfileFlag(prof.id, 'transcodeFiles')}
                         className="accent-orange-500"
                       />
-                      <span>비-UTF8 게임 텍스트 자동 변환</span>
+                      <span>게임 텍스트 인코딩 변환</span>
                     </label>
                   </div>
                 </div>
@@ -682,7 +683,7 @@ export const App: React.FC = () => {
             <select
               value={repairCharset}
               onChange={(e) => setRepairCharset(e.target.value as RonaLocaleCharset)}
-              className="h-11 sm:w-72 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-sm"
+              className="h-11 w-full min-w-0 sm:w-64 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-sm"
             >
               {CHARSET_OPTIONS.filter((o) => o.value !== 'UTF-8').map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -716,7 +717,7 @@ export const App: React.FC = () => {
             <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold truncate">
+                  <p className="text-xs font-semibold break-all">
                     대상 폴더: {repairPreview.folderPath}
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -741,11 +742,11 @@ export const App: React.FC = () => {
                   {repairPreview.samples.map((s, idx) => (
                     <div
                       key={`${idx}-${s.before}`}
-                      className="rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 px-3 py-2 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"
+                      className="rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 px-3 py-2 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0"
                     >
-                      <span className="text-rose-600 dark:text-rose-300 truncate">{s.before}</span>
-                      <span className="text-slate-400">→</span>
-                      <span className="text-emerald-700 dark:text-emerald-300 font-semibold truncate">
+                      <span className="min-w-0 text-rose-600 dark:text-rose-300 truncate">{s.before}</span>
+                      <span className="shrink-0 text-slate-400">→</span>
+                      <span className="min-w-0 text-emerald-700 dark:text-emerald-300 font-semibold truncate">
                         {s.after}
                       </span>
                     </div>
@@ -759,19 +760,19 @@ export const App: React.FC = () => {
         {/* Section 4: Interactive Mojibake Text Decoder (CP949 / Shift-JIS / GBK / Big5) */}
         <section className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131620] p-5 space-y-3.5 shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-base font-bold flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-orange-500" />
-                <span>깨진 텍스트 즉시 복구 변환기</span>
+                <Sparkles className="w-4 h-4 shrink-0 text-orange-500" />
+                <span>깨진 텍스트 변환기</span>
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                깨진 파일명이나 텍스트를 붙여넣으면 선택한 인코딩으로 즉시 복원합니다.
+                깨진 파일명이나 텍스트를 붙여넣으면 선택한 인코딩으로 복원합니다.
               </p>
             </div>
             <select
               value={sampleCharset}
               onChange={(e) => setSampleCharset(e.target.value as RonaLocaleCharset)}
-              className="h-9 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-2.5 text-xs"
+              className="h-9 shrink-0 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-2.5 text-xs"
             >
               {CHARSET_OPTIONS.filter((o) => o.value !== 'UTF-8').map((opt) => (
                 <option key={opt.value} value={opt.value}>
