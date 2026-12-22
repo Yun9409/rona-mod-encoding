@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "id": "rona-mod-encoding",
   "name": "언어 복구",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "깨진 게임 글자·CP949/Shift-JIS/GBK/Big5 파일명 복구 및 로케일 프로필 관리 모듈",
   "icon": "languages",
   "accent": "#F97316",
@@ -11,5 +11,11 @@
   "slot": "encoding-fix",
   "repo": "Yun9409/rona-mod-encoding",
   "minBridgeVersion": "1.2.0",
-  "permissions": ["fs", "encoding", "games", "storage.shared", "ui"]
+  "permissions": [
+    "fs",
+    "encoding",
+    "games",
+    "storage.shared",
+    "ui"
+  ]
 }
