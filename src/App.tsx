@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -173,6 +173,26 @@ export const App: React.FC = () => {
       document.documentElement.classList.toggle('dark', theme === 'dark');
     });
   }, [loadAll]);
+
+  const backStateRef = useRef({ addingProfile, hasPreview: Boolean(repairPreview) });
+  backStateRef.current = { addingProfile, hasPreview: Boolean(repairPreview) };
+
+  useEffect(() => {
+    const reg = window.rona?.navigation?.registerBackHandler;
+    if (!reg) return;
+    return reg(() => {
+      const s = backStateRef.current;
+      if (s.addingProfile) {
+        setAddingProfile(false);
+        return true;
+      }
+      if (s.hasPreview) {
+        setRepairPreview(null);
+        return true;
+      }
+      return false;
+    });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
