@@ -385,27 +385,27 @@ export const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
               <button
                 type="button"
                 onClick={() => updateConfig((prev) => ({ ...prev, enabled: !prev.enabled }))}
-                className={`h-10 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                className={`h-10 w-full px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 transition-colors ${
                   config.enabled
                     ? 'kora-btn-primary'
                     : 'kora-btn-glass text-[var(--kora-text-secondary)]'
                 }`}
               >
                 <Globe className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-                <span>{config.enabled ? '에뮬레이터 활성' : '에뮬레이터 꺼짐'}</span>
+                <span className="truncate">{config.enabled ? '에뮬레이터 활성' : '에뮬레이터 꺼짐'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => void window.rona?.ui.navigate('rpgmaker')}
-                className="kora-btn-glass h-10 px-4 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5"
+                className="kora-btn-glass h-10 w-full px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0"
               >
                 <Gamepad2 className="w-4 h-4 text-emerald-500 shrink-0" strokeWidth={1.75} />
-                <span>플레이어 열기</span>
+                <span className="truncate">플레이어 열기</span>
               </button>
             </div>
           </div>
@@ -581,26 +581,30 @@ export const App: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div
+                      className={`grid ${
+                        !prof.builtin ? 'grid-cols-[1fr_auto]' : 'grid-cols-1'
+                      } sm:flex items-center gap-2 w-full sm:w-auto shrink-0`}
+                    >
                       <button
                         type="button"
                         onClick={() =>
                           updateConfig((prev) => ({ ...prev, defaultProfileId: prof.id }))
                         }
-                        className={`h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${
+                        className={`h-9 w-full sm:w-auto px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap ${
                           isDefault
                             ? 'kora-btn-primary'
                             : 'kora-btn-glass'
                         }`}
                       >
-                        {isDefault && <Check className="w-3.5 h-3.5" strokeWidth={2} />}
+                        {isDefault && <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />}
                         <span>{isDefault ? '선택됨' : '기본으로 사용'}</span>
                       </button>
                       {!prof.builtin && (
                         <button
                           type="button"
                           onClick={() => handleDeleteProfile(prof.id)}
-                          className="kora-btn-glass h-9 w-9 rounded-xl text-[var(--kora-text-muted)] hover:text-rose-500 flex items-center justify-center"
+                          className="kora-btn-glass h-9 w-9 rounded-xl text-[var(--kora-text-muted)] hover:text-rose-500 flex items-center justify-center shrink-0"
                           aria-label="삭제"
                         >
                           <Trash2 className="w-4 h-4" strokeWidth={1.75} />
